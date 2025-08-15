@@ -17,4 +17,14 @@ pipe= Pipeline([
 pipe.fit(X_train, y_train)
 y_pred=pipe.predict(X_test)
 
-print(classification_report(y_test, y_pred))
+##print(classification_report(y_test, y_pred))
+
+test=['Congratulations! You have won a lottery of $1000. Click here to claim your prize.',
+        'Meeting at 10 AM tomorrow in the conference room.',
+        'Your account has been compromised. Please reset your password immediately.',
+        'Get a free trial of our new product. Limited time offer!']
+
+res=pipe.predict(test)
+visual={0: 'Not Spam', 1: 'Spam'}
+for message, label in zip(test, res):
+    print(f"{visual[label]}\t{message}\n")
